@@ -74,7 +74,7 @@ A entidade Usuário é especializada em Aluno e Administrador, permitindo que os
 ![Modelo Entidade-Relacionamento do Banco Escolar](mer-banco-escolar.png)
 
 
-## Modelo Lógico Relacional
+## 7. Modelo Lógico Relacional
 
 O modelo lógico apresenta a estrutura das tabelas do banco de dados, seus atributos, chaves primárias e estrangeiras e os relacionamentos entre elas.
 
@@ -126,18 +126,41 @@ Foram analisadas as dependências funcionais de cada tabela:
 As tabelas **Usuário, Administrador, Conteúdo, Aluno e Admin_Conteúdo_Gerência** atendem à **1FN, 2FN e 3FN**.
 A tabela **Nível_Ensino** possui um único atributo atômico, portanto não viola nenhuma regra de normalização.
 
+# Modelo Físico (APD3)
+
+Implementado em **MySQL 8.0** (InnoDB, utf8mb4).
+Banco: `projeto_sistema_educacional` | Script: [`APD3.sql`](./APD3.sql)
+
+## 8. Tabelas
+
+| Tabela | Colunas | PK | FK |
+|---|---|---|---|
+| `usuarios` | id_usuario, nome, email, senha | id_usuario | — |
+| `alunos` | matricula, id_usuario, fk_nivel_ensino | matricula | id_usuario → usuarios, fk_nivel_ensino → nivel_ensino |
+| `administrador` | cod_adm, fk_id_usuario | cod_adm | fk_id_usuario → usuarios |
+| `nivel_ensino` | nivel | nivel | — |
+| `conteudos` | id_conteudo, titulo, descricao, materia, fk_nivel_ensino | id_conteudo | fk_nivel_ensino → nivel_ensino |
+| `gerenciamento` | data_acesso, modificacao, fk_administrador, fk_id_conteudo | data_acesso + fk_administrador + fk_id_conteudo | fk_administrador → administrador, fk_id_conteudo → conteudos |
+
+## Decisões de implementação
+
+- `alunos` e `administrador` são especializações de `usuarios`, ligadas por FK.
+- O nome do nível de ensino é a própria chave primária de `nivel_ensino`.
+- A PK de `gerenciamento` inclui a data, então o mesmo administrador pode alterar o mesmo conteúdo em dias diferentes.
+- Ao excluir um conteúdo, seus registros em `gerenciamento` são removidos (`ON DELETE CASCADE`).
 
 
-## 8. Tecnologias
+
+## 9. Tecnologias
 
 - Modelagem conceitual do banco de dados: brModelo 3.2.
 - Sistema web e banco de dados: a definir.
 
-## 9. Status do projeto
+## 10. Status do projeto
 
 Projeto acadêmico em desenvolvimento, com o modelo conceitual e modelo lógico do banco de dados elaborado.
 
-## 10. Autores
+## 11. Autores
 
 - João Gabriel
 - Caio
