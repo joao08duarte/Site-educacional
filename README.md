@@ -73,13 +73,13 @@ A entidade Usuário é especializada em Aluno e Administrador, permitindo que os
 
 ![Modelo Entidade-Relacionamento do Banco Escolar](mer-banco-escolar.png)
 
-## 7. Modelo Lógico/Relacional
 
-O modelo lógico foi derivado do MER e apresenta as tabelas, os atributos, os tipos de dados, as chaves primárias (PK), as chaves estrangeiras (FK) e as restrições de integridade do banco de dados.
+## Modelo Lógico Relacional
 
-### Diagrama do modelo lógico
+O modelo lógico apresenta a estrutura das tabelas do banco de dados, seus atributos, chaves primárias e estrangeiras e os relacionamentos entre elas.
 
-![Modelo lógico da Plataforma Educacional](modelo-logico.png)
+![Modelo Lógico Relacional](Modelo%20lógico%20relacional.png)
+
 
 ### 1. Tabela USUARIO
 
