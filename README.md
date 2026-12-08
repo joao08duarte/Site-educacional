@@ -81,85 +81,50 @@ O modelo lógico apresenta a estrutura das tabelas do banco de dados, seus atrib
 ![Modelo Lógico Relacional](Modelo%20lógico%20relacional.png)
 
 
-### 1. Tabela USUARIO
+# Modelo Lógico/Relacional Normalizado (APD2)
 
-Armazena os dados dos usuários cadastrados na plataforma, permitindo identificar alunos e administradores.
+## 📋 Tabelas Mapeadas
 
-| Atributo | Tipo de dado | Restrições |
-|---|---|---|
-| `id_usuario` | INT | PK |
-| `nome` | VARCHAR(100) | NOT NULL |
-| `email` | VARCHAR(150) | NOT NULL, UNIQUE |
-| `senha` | VARCHAR(255) | NOT NULL |
-| `usuario_TIPO` | VARCHAR(20) | NOT NULL |
-| `codigo_administrador` | VARCHAR(50) | Opcional |
-| `Nivel_ensino_ID_nivel` | INT | FK |
+O modelo é composto por **6 tabelas**:
 
-### 2. Tabela NIVEL_ENSINO
+| Tabela | Campos | PK | FK |
+|---|---|---|---|
+| **Usuário** | ID_usuario, Nome, Email, Senha | ID_usuario | — |
+| **Aluno** | Matrícula, fk_Usuário_ID_usuario, fk_Nível_ensino_Nível | Matrícula | fk_Usuário_ID_usuario, fk_Nível_ensino_Nível |
+| **Administrador** | Código_adm, fk_Usuário_ID_usuario | Código_adm | fk_Usuário_ID_usuario |
+| **Admin_Conteúdo_Gerência** | Data_acessos, Modificação, fk_Administrador_fk_Usuário_ID_usuario, fk_Conteúdo_ID_conteudo | fk_Administrador_fk_Usuário_ID_usuario, fk_Conteúdo_ID_conteudo | fk_Administrador_fk_Usuário_ID_usuario, fk_Conteúdo_ID_conteudo |
+| **Nível_Ensino** | ID_Nível | ID_Nível | — |
+| **Conteúdo** | ID_conteudo, Título, Descrição, materia, fk_Nível_ensino_Nível | ID_conteudo | fk_Nível_ensino_Nível |
 
-Armazena os níveis de ensino disponibilizados pela plataforma.
+### Relacionamentos
 
-| Atributo | Tipo de dado | Restrições |
-|---|---|---|
-| `ID_nivel` | INT | PK |
-| `Nome` | VARCHAR(50) | NOT NULL |
+- **Aluno** e **Administrador** são especializações de **Usuário**.
+- Os **Conteúdos** são organizados por **Nível de Ensino**.
+- **Admin_Conteúdo_Gerência** é uma tabela associativa que registra quais administradores gerenciam quais conteúdos.
 
-### 3. Tabela CONTEUDO
+## 🔍 Análise de Normalização
 
-Armazena os conteúdos educacionais disponibilizados aos usuários, incluindo título, descrição, matéria e o nível de ensino ao qual pertencem.
+Foram analisadas as dependências funcionais de cada tabela:
 
-| Atributo | Tipo de dado | Restrições |
-|---|---|---|
-| `ID_conteúdo` | INT | PK |
-| `Título` | VARCHAR(150) | NOT NULL |
-| `Descrição` | TEXT | NOT NULL |
-| `matéria` | VARCHAR(100) | NOT NULL |
-| `fk_Nivel_ensino_ID_nivel` | INT | FK |
+| Tabela | Dependência Funcional |
+|---|---|
+| Usuário | `{ID_usuario} → {Nome, Email, Senha}` |
+| Administrador | `{Código_adm} → {fk_Usuário_ID_usuario}` |
+| Admin_Conteúdo_Gerência | `{fk_Administrador, fk_Conteúdo} → {}` |
+| Conteúdo | `{ID_conteudo} → {Título, Descrição, materia, fk_Nível_ensino_Nível}` |
+| Aluno | `{Matrícula} → {fk_Usuário_ID_usuario, fk_Nível_ensino_Nível}` |
+| Nível_Ensino | `{ID_Nível} → {}` |
 
-### 4. Tabela ADMIN_CONTEUDO_GERENCIA
+### Formas Normais Aplicadas
 
-Registra o relacionamento entre os usuários administradores e os conteúdos que eles gerenciam.
+- **1ª Forma Normal (1FN):** todos os atributos são atômicos.
+- **2ª Forma Normal (2FN):** todo atributo não-chave depende totalmente da chave primária. Em *Admin_Conteúdo_Gerência*, a PK composta por duas FKs não gera dependências parciais.
+- **3ª Forma Normal (3FN):** nenhum atributo não-chave depende transitivamente da chave primária.
 
-| Atributo | Tipo de dado | Restrições |
-|---|---|---|
-| `fk_Usuário_ID_usuário` | INT | PK, FK |
-| `fk_Conteúdo_ID_Conteúdo` | INT | PK, FK |
+### Conclusão
 
-A tabela `ADMIN_CONTEUDO_GERENCIA` utiliza uma chave primária composta pelas duas chaves estrangeiras, identificando cada associação entre um administrador e um conteúdo.
-
-## Chaves e relacionamentos
-
-- **USUARIO:** a chave primária `id_usuario` identifica cada usuário.
-- **NIVEL_ENSINO:** a chave primária `ID_nivel` identifica cada nível de ensino.
-- **CONTEUDO:** a chave primária `ID_conteúdo` identifica cada conteúdo. A chave estrangeira `fk_Nivel_ensino_ID_nivel` referencia `NIVEL_ENSINO.ID_nivel`.
-- **ADMIN_CONTEUDO_GERENCIA:** relaciona `USUARIO` e `CONTEUDO` por meio de suas chaves estrangeiras, permitindo registrar quais administradores gerenciam quais conteúdos.
-
-## Normalização
-
-### Primeira Forma Normal (1FN)
-
-Uma tabela está na 1FN quando cada atributo contém um único valor, sem listas ou grupos repetidos.
-
-No projeto, os atributos são separados em campos individuais, como o título, a descrição e a matéria de cada conteúdo.
-
-### Segunda Forma Normal (2FN)
-
-Uma tabela está na 2FN quando atende à 1FN e todos os atributos que não fazem parte de uma chave dependem da chave primária completa.
-
-Na tabela `ADMIN_CONTEUDO_GERENCIA`, a chave primária é composta por duas chaves estrangeiras. Como não existem outros atributos nessa tabela, não há atributos não-chave com dependências parciais a verificar.
-
-### Terceira Forma Normal (3FN)
-
-Uma tabela está na 3FN quando atende à 2FN e não possui dependências transitivas indevidas entre atributos que não são chaves.
-
-A separação entre `NIVEL_ENSINO` e `CONTEUDO` permite armazenar os nomes dos níveis de ensino em uma tabela própria e relacioná-los aos conteúdos por meio de uma chave estrangeira.
-
-## Integridade dos dados
-
-As chaves primárias identificam os registros de forma única, enquanto as chaves estrangeiras estabelecem os relacionamentos entre as tabelas.
-
-As restrições `NOT NULL` indicam atributos obrigatórios, e `UNIQUE` impede a repetição de valores no e-mail dos usuários.
-
+As tabelas **Usuário, Administrador, Conteúdo, Aluno e Admin_Conteúdo_Gerência** atendem à **1FN, 2FN e 3FN**.
+A tabela **Nível_Ensino** possui um único atributo atômico, portanto não viola nenhuma regra de normalização.
 
 
 
