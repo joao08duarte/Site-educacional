@@ -128,8 +128,7 @@ A tabela **Nível_Ensino** possui um único atributo atômico, portanto não vio
 
 # Modelo Físico (APD3)
 
-Implementado em **MySQL 8.0** (InnoDB, utf8mb4).
-Banco: `projeto_sistema_educacional` | Script: [`APD3.sql`](./APD3.sql)
+Script: [`APD3.sql`](./APD3.sql)
 
 ## 8. Tabelas
 
@@ -138,18 +137,37 @@ Banco: `projeto_sistema_educacional` | Script: [`APD3.sql`](./APD3.sql)
 | `usuarios` | id_usuario, nome, email, senha | id_usuario | — |
 | `alunos` | matricula, id_usuario, fk_nivel_ensino | matricula | id_usuario → usuarios, fk_nivel_ensino → nivel_ensino |
 | `administrador` | cod_adm, fk_id_usuario | cod_adm | fk_id_usuario → usuarios |
-| `nivel_ensino` | nivel | nivel | — |
+| `nivel_ensino` | ID_nivel | ID_nivel | — |
 | `conteudos` | id_conteudo, titulo, descricao, materia, fk_nivel_ensino | id_conteudo | fk_nivel_ensino → nivel_ensino |
 | `gerenciamento` | data_acesso, modificacao, fk_administrador, fk_id_conteudo | data_acesso + fk_administrador + fk_id_conteudo | fk_administrador → administrador, fk_id_conteudo → conteudos |
 
 ## Decisões de implementação
 
 - `alunos` e `administrador` são especializações de `usuarios`, ligadas por FK.
-- O nome do nível de ensino é a própria chave primária de `nivel_ensino`.
 - A PK de `gerenciamento` inclui a data, então o mesmo administrador pode alterar o mesmo conteúdo em dias diferentes.
 - Ao excluir um conteúdo, seus registros em `gerenciamento` são removidos (`ON DELETE CASCADE`).
 
+## Consultas
 
+Arquivo: [`03_dql_consultas.sql`](./03_dql_consultas.sql)
+
+1. Conteúdos de Matemática: `WHERE`, `ORDER BY`
+2. Histórico de gerenciamento: `INNER JOIN` (3 tabelas), `ORDER BY`
+3. Conteúdos por nível de ensino: `LEFT JOIN`, `GROUP BY`, `COUNT`
+4. Matérias com 2 ou mais conteúdos: `GROUP BY`, `HAVING`, `COUNT`
+
+## Subconsultas
+
+Arquivo: [`04_dql_subconsultas.sql`](./04_dql_subconsultas.sql)
+
+1. Último conteúdo gerenciado: `= (SELECT MAX)`, `JOIN`
+2. Usuários que são alunos: `IN`
+3. Conteúdos fora dos níveis Fundamental e Técnico: `NOT IN`
+4. Conteúdos mexidos em datas do administrador 2: `ANY`, `DISTINCT`, `JOIN`
+5. Gerenciamentos mais recentes que os de nível Fundamental: `ALL`, `JOIN`
+6. Administradores que já gerenciaram conteúdo: `EXISTS`, `JOIN`
+7. Conteúdos nunca gerenciados: `NOT EXISTS`
+8. Total de modificações por administrador: subconsulta no `SELECT`, `COUNT`, `JOIN`
 
 ## 9. Tecnologias
 
