@@ -110,7 +110,7 @@ Foram analisadas as dependências funcionais de cada tabela:
 |---|---|
 | Usuário | `{ID_usuario} → {Nome, Email, Senha}` |
 | Administrador | `{Código_adm} → {fk_Usuário_ID_usuario}` |
-| Admin_Conteúdo_Gerência | `{fk_Administrador, fk_Conteúdo} → {}` |
+| Gerenciamento | `{data_acesso,fk_Administrador, fk_Conteúdo} → {modificacao}` |
 | Conteúdo | `{ID_conteudo} → {Título, Descrição, materia, fk_Nível_ensino_Nível}` |
 | Aluno | `{Matrícula} → {fk_Usuário_ID_usuario, fk_Nível_ensino_Nível}` |
 | Nível_Ensino | `{ID_Nível} → {}` |
@@ -118,7 +118,7 @@ Foram analisadas as dependências funcionais de cada tabela:
 ### Formas Normais Aplicadas
 
 - **1ª Forma Normal (1FN):** todos os atributos são atômicos.
-- **2ª Forma Normal (2FN):** todo atributo não-chave depende totalmente da chave primária. Em *Admin_Conteúdo_Gerência*, a PK composta por duas FKs não gera dependências parciais.
+- **2ª Forma Normal (2FN):** Todo atributo não-chave depende totalmente da chave primária. Na tabela Gerenciamento, a chave primária é composta por data_acesso, fk_administrador e fk_id_conteudo. O atributo modificacao depende da combinação dos três atributos, não de apenas uma parte da chave. Portanto, não há dependências parciais, atendendo ao requisito da Segunda Forma Normal (2FN).
 - **3ª Forma Normal (3FN):** nenhum atributo não-chave depende transitivamente da chave primária.
 
 ### Conclusão
