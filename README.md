@@ -92,7 +92,7 @@ O modelo é composto por **6 tabelas**:
 | **Usuário** | ID_usuario, Nome, Email, Senha | ID_usuario | — |
 | **Aluno** | Matrícula, fk_Usuário_ID_usuario, fk_Nível_ensino_Nível | Matrícula | fk_Usuário_ID_usuario, fk_Nível_ensino_Nível |
 | **Administrador** | Código_adm, fk_Usuário_ID_usuario | Código_adm | fk_Usuário_ID_usuario |
-| **Admin_Conteúdo_Gerência** | Data_acessos, Modificação, fk_Administrador_fk_Usuário_ID_usuario, fk_Conteúdo_ID_conteudo | fk_Administrador_fk_Usuário_ID_usuario, fk_Conteúdo_ID_conteudo | fk_Administrador_fk_Usuário_ID_usuario, fk_Conteúdo_ID_conteudo |
+| **Gerenciamento** | Data_acessos, Modificação, fk_Administrador_fk_Usuário_ID_usuario, fk_Conteúdo_ID_conteudo | Data_acessos, fk_Administrador_fk_Usuário_ID_usuario, fk_Conteúdo_ID_conteudo | fk_Administrador_fk_Usuário_ID_usuario, fk_Conteúdo_ID_conteudo |
 | **Nível_Ensino** | ID_Nível | ID_Nível | — |
 | **Conteúdo** | ID_conteudo, Título, Descrição, materia, fk_Nível_ensino_Nível | ID_conteudo | fk_Nível_ensino_Nível |
 
