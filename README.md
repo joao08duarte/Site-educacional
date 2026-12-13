@@ -128,18 +128,18 @@ A tabela **Nível_Ensino** possui um único atributo atômico, portanto não vio
 
 # Modelo Físico (APD3)
 
-Script: [`APD3.sql`](./APD3.sql)
+Script de criação das tabelas: [`Criar_tabelas.sql`](./Criar_tabelas.sql)
 
 ## 8. Tabelas
 
 | Tabela | Colunas | PK | FK |
 |---|---|---|---|
 | `usuarios` | id_usuario, nome, email, senha | id_usuario | — |
-| `alunos` | matricula, id_usuario, fk_nivel_ensino | matricula | id_usuario → usuarios, fk_nivel_ensino → nivel_ensino |
-| `administrador` | cod_adm, fk_id_usuario | cod_adm | fk_id_usuario → usuarios |
+| `alunos` | matricula, fk_usuario_id_usuario, fk_nivel_ensino_nivel | matricula | fk_usuario_id_usuario → usuarios, fk_nivel_ensino_nivel → nivel_ensino |
+| `administrador` | cod_adm, fk_usuario_id_usuario | cod_adm | fk_usuario_id_usuario → usuarios |
 | `nivel_ensino` | ID_nivel | ID_nivel | — |
-| `conteudos` | id_conteudo, titulo, descricao, materia, fk_nivel_ensino | id_conteudo | fk_nivel_ensino → nivel_ensino |
-| `gerenciamento` | data_acesso, modificacao, fk_administrador, fk_id_conteudo | data_acesso + fk_administrador + fk_id_conteudo | fk_administrador → administrador, fk_id_conteudo → conteudos |
+| `conteudos` | id_conteudo, titulo, descricao, materia, carga_horaria, fk_nivel_ensino_nivel | id_conteudo | fk_nivel_ensino_nivel → nivel_ensino |
+| `gerenciamento` | data_acessos, modificacao, fk_administrador_fk_usuario_id_usuario, fk_conteudo_id_conteudo | data_acessos + fk_administrador_fk_usuario_id_usuario + fk_conteudo_id_conteudo | fk_administrador_fk_usuario_id_usuario → administrador, fk_conteudo_id_conteudo → conteudos |
 
 ## Decisões de implementação
 
@@ -147,38 +147,33 @@ Script: [`APD3.sql`](./APD3.sql)
 - A PK de `gerenciamento` inclui a data, então o mesmo administrador pode alterar o mesmo conteúdo em dias diferentes.
 - Ao excluir um conteúdo, seus registros em `gerenciamento` são removidos (`ON DELETE CASCADE`).
 
+## Scripts de manipulação de dados
+
+- Inserção: [`Inserir_dados.sql`](./Inserir_dados.sql)
+- Atualização: [`Atualizacao_de_dados.sql`](./Atualizacao_de_dados.sql)
+- Apagamento: [`Apagamento_de_dados.sql`](./Apagamento_de_dados.sql)
+
 ## Consultas
 
-Arquivo: [`03_dql_consultas.sql`](./03_dql_consultas.sql)
+1. Agregação, agrupamento e filtro: [`consulta.sql`](./consulta.sql)
+   Total de conteúdos e carga horária (soma e média) por nível de ensino, só para níveis com carga total acima de 200: `INNER JOIN`, `COUNT`, `SUM`, `AVG`, `GROUP BY`, `HAVING`
 
-1. Conteúdos de Matemática: `WHERE`, `ORDER BY`
-2. Histórico de gerenciamento: `INNER JOIN` (3 tabelas), `ORDER BY`
-3. Conteúdos por nível de ensino: `LEFT JOIN`, `GROUP BY`, `COUNT`
-4. Matérias com 2 ou mais conteúdos: `GROUP BY`, `HAVING`, `COUNT`
+## Subconsulta
 
-## Subconsultas
+Arquivo: [`subconsulta.sql`](./subconsulta.sql)
 
-Arquivo: [`04_dql_subconsultas.sql`](./04_dql_subconsultas.sql)
-
-1. Último conteúdo gerenciado: `= (SELECT MAX)`, `JOIN`
-2. Usuários que são alunos: `IN`
-3. Conteúdos fora dos níveis Fundamental e Técnico: `NOT IN`
-4. Conteúdos mexidos em datas do administrador 2: `ANY`, `DISTINCT`, `JOIN`
-5. Gerenciamentos mais recentes que os de nível Fundamental: `ALL`, `JOIN`
-6. Administradores que já gerenciaram conteúdo: `EXISTS`, `JOIN`
-7. Conteúdos nunca gerenciados: `NOT EXISTS`
-8. Total de modificações por administrador: subconsulta no `SELECT`, `COUNT`, `JOIN`
+Conteúdos nunca gerenciados por nenhum administrador: `NOT EXISTS`
 
 ## 9. Tecnologias
 
 - Modelagem conceitual do banco de dados: brModelo 3.2.
-- Sistema web e banco de dados: a definir.
+- Sistema web e banco de dados: Supabase.
 
 ## 10. Status do projeto
 
-Projeto acadêmico em desenvolvimento, com o modelo conceitual e modelo lógico do banco de dados elaborado.
+Projeto acadêmico em desenvolvimento, com o modelo conceitual, modelo lógico e modelo fisíco do banco de dados elaborado.
 
 ## 11. Autores
 
 - João Gabriel
-- Caio
+- Caio L.
