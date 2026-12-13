@@ -1,5 +1,6 @@
 UPDATE conteudos
-SET descricao = 'POO'
+SET descricao = 'Classes, objetos, herança e polimorfismo (POO).',
+    carga_horaria = 80
 WHERE id_conteudo = 19;
 
 UPDATE alunos
