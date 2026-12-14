@@ -1,5 +1,5 @@
 
--- Consulta com operadores especiais (JOIN, BETWEEN, LIKE)
+-- (2) Consulta com operadores especiais (JOIN, BETWEEN, LIKE)
 -- ex: Filtrar logs de 'Cadastro%' realizados entre 01/11/2026 e 10/11/2026.
 
 SELECT 
@@ -16,7 +16,7 @@ WHERE g.data_acessos BETWEEN '2026-11-01' AND '2026-11-10'
 ORDER BY g.data_acessos ASC;
 
 
--- Consulta com Agregação, GROUP BY, HAVING
+-- (3) Consulta com Agregação, GROUP BY, HAVING
 -- ex: Contar conteúdos por nível de ensino que possuem 3 ou mais conteúdos.
 
 select
@@ -34,7 +34,7 @@ order by
   total_conteudos desc;
 
 
--- Subconsulta envolvendo NOT EXISTS / IN
+-- (4) Subconsulta envolvendo NOT EXISTS / IN
 -- ex: Listar conteúdos que ainda não possuem nenhum registro de gerenciamento.
 
 SELECT 
