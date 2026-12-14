@@ -1,3 +1,15 @@
+-- (1) consulta com INNER JOIN, GROUP BY, HAVING, COUNT.
+-- ex: Exibir os níveis de ensino cujo carga horária de conteúdos ultrapasse 200 horas
+
+SELECT n."ID_nivel" AS nivel_ensino,
+       COUNT(c.id_conteudo) AS total_conteudos,
+       SUM(c.carga_horaria) AS carga_total,
+       AVG(c.carga_horaria) AS carga_media
+FROM nivel_ensino n
+INNER JOIN conteudos c ON c.fk_nivel_ensino_nivel = n."ID_nivel"
+GROUP BY n."ID_nivel"
+HAVING SUM(c.carga_horaria) > 200;
+
 
 -- (2) Consulta com operadores especiais (JOIN, BETWEEN, LIKE)
 -- ex: Filtrar logs de 'Cadastro%' realizados entre 01/11/2026 e 10/11/2026.
@@ -34,18 +46,4 @@ order by
   total_conteudos desc;
 
 
--- (4) Subconsulta envolvendo NOT EXISTS / IN
--- ex: Listar conteúdos que ainda não possuem nenhum registro de gerenciamento.
 
-SELECT 
-    c.id_conteudo,
-    c.titulo,
-    c.materia,
-    c.fk_nivel_ensino_nivel
-FROM conteudos c
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM gerenciamento g
-    WHERE g.fk_conteudo_id_conteudo = c.id_conteudo
-)
-ORDER BY c.id_conteudo ASC;
