@@ -1,5 +1,3 @@
-
-
 SELECT titulo, materia, descricao
 FROM conteudos
 ORDER BY titulo ASC;
