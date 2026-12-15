@@ -1,10 +1,10 @@
--- (1) consulta simples para visualização de conteúdos da tabela.
+-- (1) 
 
 SELECT titulo, materia, descricao
 FROM conteudos
 ORDER BY titulo ASC;
 
--- (2) visualização simples de usuários cadastrados.
+-- (2) 
 
 SELECT id_usuario, nome, email
 FROM usuarios
