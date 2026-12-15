@@ -1,6 +1,3 @@
--- (1) Subconsulta envolvendo NOT EXISTS / IN
--- ex: Listar conteúdos que ainda não possuem nenhum registro de gerenciamento.
-
 SELECT 
     c.id_conteudo,
     c.titulo,
