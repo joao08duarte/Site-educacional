@@ -8,7 +8,7 @@ SELECT
     c.fk_nivel_ensino_nivel
 FROM conteudos c
 WHERE NOT EXISTS (
-    SELECT 1
+    SELECT *
     FROM gerenciamento g
     WHERE g.fk_conteudo_id_conteudo = c.id_conteudo
 )
