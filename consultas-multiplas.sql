@@ -28,22 +28,12 @@ WHERE g.data_acessos BETWEEN '2026-11-01' AND '2026-11-10'
 ORDER BY g.data_acessos ASC;
 
 
--- (3) Consulta com Agregação, GROUP BY, HAVING
--- ex: Contar conteúdos por nível de ensino que possuem 3 ou mais conteúdos.
+-- (3) Consulta com INNER JOIN
+-- ex: Listar os alunos com nome, e-mail, matrícula e nível de ensino.
 
-select
-  ne."ID_nivel" as nivel_ensino,
-  COUNT(c.id_conteudo) as total_conteudos,
-  SUM(c.carga_horaria) as carga_horaria_total
-from
-  nivel_ensino ne
-  inner join conteudos c on ne."ID_nivel" = c.fk_nivel_ensino_nivel
-group by
-  ne."ID_nivel"
-having
-  COUNT(c.id_conteudo) >= 3
-order by
-  total_conteudos desc;
-
+SELECT u.nome AS aluno, u.email, a.matricula, a.fk_nivel_ensino_nivel AS nivel_ensino
+FROM alunos a
+INNER JOIN usuarios u ON a.fk_usuario_id_usuario = u.id_usuario
+ORDER BY u.nome;
 
 
