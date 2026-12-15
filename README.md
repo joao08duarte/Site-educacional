@@ -155,8 +155,16 @@ Script de criação das tabelas: [`Criar_tabelas.sql`](./Criar_tabelas.sql)
 
 ## Consultas
 
-1. Agregação, agrupamento e filtro: [`consulta.sql`](./consulta.sql)
-   Total de conteúdos e carga horária (soma e média) por nível de ensino, só para níveis com carga total acima de 200: `INNER JOIN`, `COUNT`, `SUM`, `AVG`, `GROUP BY`, `HAVING`
+Todos os scripts de consulta (`SELECT`) estão na raiz do repositório.
+
+1. Consultas em uma única tabela: [`consulta.sql`](./consulta.sql)
+   - Conteúdos cadastrados (título, matéria e descrição), ordenados por título: `SELECT`, `ORDER BY`
+   - Usuários cadastrados (id, nome e e-mail), ordenados por nome: `SELECT`, `ORDER BY`
+
+2. Consultas envolvendo múltiplas tabelas: [`consulta-multiplas.sql`](./consulta-multiplas.sql)
+   - Níveis de ensino com carga horária total de conteúdos acima de 200, com total de conteúdos, soma e média da carga horária: `INNER JOIN`, `COUNT`, `SUM`, `AVG`, `GROUP BY`, `HAVING`
+   - Registros de gerenciamento de "Cadastro" entre 01/11/2026 e 10/11/2026, com administrador e conteúdo: `INNER JOIN` (4 tabelas), `BETWEEN`, `LIKE`, `ORDER BY`
+   - Níveis de ensino com 3 ou mais conteúdos, ordenados pelo total: `INNER JOIN`, `COUNT`, `SUM`, `GROUP BY`, `HAVING`, `ORDER BY`
 
 ## Subconsulta
 
