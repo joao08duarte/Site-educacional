@@ -1,6 +1,3 @@
-
-
-
 SELECT n."ID_nivel" AS nivel_ensino,
        COUNT(c.id_conteudo) AS total_conteudos,
        SUM(c.carga_horaria) AS carga_total,
