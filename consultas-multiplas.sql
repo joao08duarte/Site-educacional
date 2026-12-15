@@ -1,4 +1,4 @@
--- (1) consulta com INNER JOIN, GROUP BY, HAVING, COUNT.
+
 
 
 SELECT n."ID_nivel" AS nivel_ensino,
@@ -11,7 +11,7 @@ GROUP BY n."ID_nivel"
 HAVING SUM(c.carga_horaria) > 200;
 
 
--- (2) Consulta com operadores especiais (JOIN, BETWEEN, LIKE)
+
 
 
 SELECT 
@@ -28,7 +28,7 @@ WHERE g.data_acessos BETWEEN '2026-11-01' AND '2026-11-10'
 ORDER BY g.data_acessos ASC;
 
 
--- (3) Consulta com INNER JOIN
+
 
 
 SELECT u.nome AS aluno, u.email, a.matricula, a.fk_nivel_ensino_nivel AS nivel_ensino
