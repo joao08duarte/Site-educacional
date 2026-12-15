@@ -1,5 +1,5 @@
 -- (1) consulta com INNER JOIN, GROUP BY, HAVING, COUNT.
--- ex: Exibir os níveis de ensino cujo carga horária de conteúdos ultrapasse 200 horas
+
 
 SELECT n."ID_nivel" AS nivel_ensino,
        COUNT(c.id_conteudo) AS total_conteudos,
@@ -12,7 +12,7 @@ HAVING SUM(c.carga_horaria) > 200;
 
 
 -- (2) Consulta com operadores especiais (JOIN, BETWEEN, LIKE)
--- ex: Filtrar logs de 'Cadastro%' realizados entre 01/11/2026 e 10/11/2026.
+
 
 SELECT 
     g.data_acessos,
@@ -29,7 +29,7 @@ ORDER BY g.data_acessos ASC;
 
 
 -- (3) Consulta com INNER JOIN
--- ex: Listar os alunos com nome, e-mail, matrícula e nível de ensino.
+
 
 SELECT u.nome AS aluno, u.email, a.matricula, a.fk_nivel_ensino_nivel AS nivel_ensino
 FROM alunos a
